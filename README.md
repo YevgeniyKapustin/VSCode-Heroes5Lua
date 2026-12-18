@@ -1,26 +1,47 @@
-heroes5lua — Heroes V Lua Scripting Support for VS Code
-heroes5lua adds full language support for the Heroes of Might and Magic V scripting dialect (Lua‑based).
+# Heroes5Lua
 
-✨ Features
-🟦 Syntax Highlighting
-Full highlighting for:
-Lua keywords
-Heroes V scripting API
-Trigger functions
-Game objects and events
-Creature, spell, artifact, and building constants
-Custom DSL constructs used by the game engine
+<img src="images/language_icon.png" align="right" width="64" alt="" />
 
-🔧 Extension Settings
-This extension contributes the following settings:
+VS Code support for the Lua scripts of *Heroes of Might and Magic V*: map
+scripts, triggers and mods.
 
-| Setting | Description |
-| --- | --- |
-| ``heroes5lua.language`` | en/ru |
+## What it does
 
-📚 Additional Resources
-Heroes V modding forums
-Lua documentation
-VS Code extension API
+- **Completion** for about 200 script functions and 640 game constants
+  (creatures, spells, artifacts, buildings, objects).
+- **Hover docs**: signature, parameters, return value and an example for each
+  function; the value and meaning of each constant.
+- **Highlighting**: Lua keywords, strings, numbers, comments and game API
+  calls.
+- Its own icon for `.lua` and `.h5lua` files.
 
-🎉 Enjoy scripting Heroes V!
+## Install
+
+The extension is not in the Marketplace yet. Build it from source:
+
+```bash
+git clone https://github.com/YevgeniyKapustin/VSCode-Heroes5Lua.git
+cd VSCode-Heroes5Lua
+npx @vscode/vsce package
+code --install-extension heroes5lua-0.0.1.vsix
+```
+
+Or open the folder in VS Code and press `F5` to try it in a new window.
+
+## Settings
+
+| Setting | Values | What it changes |
+| --- | --- | --- |
+| `heroes5lua.language` | `en` (default), `ru` | Language of completion and hover docs |
+
+The Russian docs are not translated yet: `ru` shows the English text.
+
+## Limits
+
+- The extension takes over every `.lua` file, not only Heroes V scripts.
+- Highlighting knows only part of Lua: `local`, `then`, `else`, `and`, `or`
+  and single-quoted strings are not coloured yet.
+
+## License
+
+[CC BY-NC 4.0](LICENSE).
